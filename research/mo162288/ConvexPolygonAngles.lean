@@ -15,6 +15,7 @@ These lemmas do not assume a polygon turning identity as a hypothesis.
 -/
 
 open InnerProductGeometry
+open scoped NNReal
 
 namespace MO162288Research
 

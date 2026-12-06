@@ -149,7 +149,7 @@ theorem maximal_zero_span_eq (x : ι → E) (f : E →ₗ[ℝ] ℝ)
 
 theorem relative_kernel_finrank [FiniteDimensional ℝ E]
     (x : ι → E) (f : E →ₗ[ℝ] ℝ) (hp : Proper x f) :
-    finrank ℝ (LinearMap.ker f ⊓ generatorSpan x) + 1 =
+    finrank ℝ (LinearMap.ker f ⊓ generatorSpan x : Submodule ℝ E) + 1 =
       finrank ℝ (generatorSpan x) := by
   let S := generatorSpan x
   let r : S →ₗ[ℝ] ℝ := f.comp S.subtype
@@ -185,7 +185,117 @@ theorem exists_facet_functional [FiniteDimensional ℝ E]
   · rw [maximal_zero_span_eq x g hg hmax]
     exact relative_kernel_finrank x g hgp
 
+open MO162288Boundary
+
+def faceSet (x : ι → E) (f : E →ₗ[ℝ] ℝ) : Set E :=
+  {v | Generated x v ∧ f v = 0}
+
+theorem generated_generator (x : ι → E) (i : ι) : Generated x (x i) := by
+  classical
+  refine ⟨fun j => if j = i then 1 else 0, ?_, ?_⟩
+  · intro j
+    split_ifs <;> norm_num
+  · simp
+
+theorem generated_span_eq (x : ι → E) :
+    Submodule.span ℝ {v | Generated x v} = generatorSpan x := by
+  apply le_antisymm
+  · apply Submodule.span_le.mpr
+    rintro v ⟨c, hc, rfl⟩
+    exact Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (generator_mem x i))
+  · apply Submodule.span_le.mpr
+    rintro v ⟨i, rfl⟩
+    exact Submodule.subset_span (generated_generator x i)
+
+theorem functional_nonneg_on_generated (x : ι → E) (f : E →ₗ[ℝ] ℝ)
+    (hf : Supporting x f) {v : E} (hv : Generated x v) : 0 ≤ f v := by
+  obtain ⟨c, hc, rfl⟩ := hv
+  simp only [map_sum, map_smul, smul_eq_mul]
+  exact Finset.sum_nonneg fun i _ => mul_nonneg (hc i) (hf i)
+
+theorem proper_of_exists_generated_nonzero (x : ι → E) (f : E →ₗ[ℝ] ℝ)
+    (hf : Supporting x f) (hp : ∃ v, Generated x v ∧ f v ≠ 0) : Proper x f := by
+  obtain ⟨v, hv, hfv⟩ := hp
+  have hvspan : v ∈ generatorSpan x := by
+    rw [← generated_span_eq]
+    exact Submodule.subset_span hv
+  obtain ⟨i, hi⟩ := exists_generator_ne_zero x f hvspan hfv
+  exact ⟨i, lt_of_le_of_ne (hf i) (Ne.symm hi)⟩
+
+theorem face_span_eq (x : ι → E) (f : E →ₗ[ℝ] ℝ) (hf : Supporting x f) :
+    Submodule.span ℝ (faceSet x f) = zeroSpan x f := by
+  classical
+  apply le_antisymm
+  · apply Submodule.span_le.mpr
+    rintro v ⟨⟨c, hc, heq⟩, hv0⟩
+    rw [heq] at hv0 ⊢
+    simp only [map_sum, map_smul, smul_eq_mul] at hv0
+    have hz : ∀ i, c i * f (x i) = 0 :=
+      fun i => (Finset.sum_eq_zero_iff_of_nonneg
+        (fun j _ => mul_nonneg (hc j) (hf j))).mp hv0 i (Finset.mem_univ i)
+    apply Submodule.sum_mem
+    intro i _
+    by_cases hi : c i = 0
+    · simp [hi]
+    · have hfi : f (x i) = 0 := (mul_eq_zero.mp (hz i)).resolve_left hi
+      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, hfi, rfl⟩)
+  · apply Submodule.span_le.mpr
+    rintro v ⟨i, hi, rfl⟩
+    exact Submodule.subset_span ⟨generated_generator x i, hi⟩
+
+theorem face_subset_of_zero_generators (x : ι → E) (f g : E →ₗ[ℝ] ℝ)
+    (hf : Supporting x f) (hz : ∀ i, f (x i) = 0 → g (x i) = 0) :
+    faceSet x f ⊆ faceSet x g := by
+  intro v hv
+  refine ⟨hv.1, ?_⟩
+  have hspan : zeroSpan x f ≤ LinearMap.ker g := by
+    apply Submodule.span_le.mpr
+    rintro z ⟨i, hi, rfl⟩
+    exact hz i hi
+  apply hspan
+  rw [← face_span_eq x f hf]
+  exact Submodule.subset_span hv
+
+/-- Exact set-and-finrank form of the facet extension, with supporting
+functionals. -/
+theorem exists_facet_set [FiniteDimensional ℝ E]
+    (x : ι → E) (f : E →ₗ[ℝ] ℝ) (hf : Supporting x f) (hp : Proper x f) :
+    ∃ g : E →ₗ[ℝ] ℝ, Supporting x g ∧ Proper x g ∧
+      faceSet x f ⊆ faceSet x g ∧
+      finrank ℝ (Submodule.span ℝ (faceSet x g)) + 1 =
+        finrank ℝ (Submodule.span ℝ {v | Generated x v}) := by
+  obtain ⟨g, hg, hgp, hz, hdim⟩ := exists_facet_functional x f hf hp
+  refine ⟨g, hg, hgp, face_subset_of_zero_generators x f g hf hz, ?_⟩
+  simpa only [face_span_eq x g hg, generated_span_eq] using hdim
+
+/-- Inner-product normal form matching the exposed-facet definition in
+pending statement PR160628. -/
+theorem exists_facet_normal [FiniteDimensional ℝ E]
+    (x : ι → E) (h : E)
+    (hn : ∀ i, 0 ≤ inner ℝ h (x i)) (hp : ∃ i, 0 < inner ℝ h (x i)) :
+    ∃ k : E, (∀ v, Generated x v → 0 ≤ inner ℝ k v) ∧
+      (∀ v, Generated x v → inner ℝ h v = 0 → inner ℝ k v = 0) ∧
+      finrank ℝ (Submodule.span ℝ {v | Generated x v ∧ inner ℝ k v = 0}) + 1 =
+        finrank ℝ (Submodule.span ℝ {v | Generated x v}) := by
+  let f : E →ₗ[ℝ] ℝ := innerₗ E h
+  have hf : Supporting x f := hn
+  have hfp : Proper x f := hp
+  obtain ⟨g, hg, hgp, hsub, hdim⟩ := exists_facet_set x f hf hfp
+  let k : E := (InnerProductSpace.toDual ℝ E).symm g.toContinuousLinearMap
+  have hk : ∀ v, inner ℝ k v = g v := by
+    intro v
+    exact InnerProductSpace.toDual_symm_apply
+  refine ⟨k, ?_, ?_, ?_⟩
+  · intro v hv
+    rw [hk]
+    exact functional_nonneg_on_generated x g hg hv
+  · intro v hv hvh
+    rw [hk]
+    exact (hsub ⟨hv, hvh⟩).2
+  · simpa only [faceSet, hk] using hdim
+
 end MO162288Facet
 
 #print axioms MO162288Facet.finite_perturbation
 #print axioms MO162288Facet.exists_facet_functional
+#print axioms MO162288Facet.exists_facet_normal

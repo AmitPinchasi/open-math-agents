@@ -222,8 +222,68 @@ theorem reflect_distance_eq_on_support (x : ι → E) (A : ι → Prop) [Decidab
   change ‖reflect x A v - reflect x A w‖ ^ 2 - ‖v.val - w.val‖ ^ 2 = _ at hid
   nlinarith [norm_nonneg (v.val - w.val), norm_nonneg (reflect x A v - reflect x A w)]
 
+noncomputable def singleCoeff (i : ι) : ι → ℝ := by
+  classical
+  exact fun j => if j = i then 1 else 0
+
+theorem singleCoeff_nonneg (i j : ι) : 0 ≤ singleCoeff i j := by
+  classical
+  unfold singleCoeff
+  split_ifs <;> norm_num
+
+theorem sum_singleCoeff (x : ι → E) (i : ι) :
+    (∑ j, singleCoeff i j • x j) = x i := by
+  classical
+  simp [singleCoeff]
+
+noncomputable def generatorPoint (x : ι → E) (i : ι) : Point x :=
+  ⟨x i, singleCoeff i, singleCoeff_nonneg i, (sum_singleCoeff x i).symm⟩
+
+theorem leftPart_singleCoeff (x : ι → E) (A : ι → Prop) [DecidablePred A] (i : ι) :
+    leftPart x A (singleCoeff i) = if A i then x i else 0 := by
+  classical
+  unfold leftPart
+  rw [Finset.sum_eq_single i]
+  · by_cases hi : A i <;> simp [hi, singleCoeff]
+  · intro j _ hji
+    by_cases hj : A j <;> simp [hj, singleCoeff, hji]
+  · intro hi
+    exact (hi (Finset.mem_univ i)).elim
+
+theorem rightPart_singleCoeff (x : ι → E) (A : ι → Prop) [DecidablePred A] (i : ι) :
+    rightPart x A (singleCoeff i) = if A i then 0 else x i := by
+  classical
+  unfold rightPart
+  rw [Finset.sum_eq_single i]
+  · by_cases hi : A i <;> simp [hi, singleCoeff]
+  · intro j _ hji
+    by_cases hj : A j <;> simp [hj, singleCoeff, hji]
+  · intro hi
+    exact (hi (Finset.mem_univ i)).elim
+
+/-- On each supported generator, the boundary reflection agrees with the
+original sign flip, independently of the chosen coefficient representation. -/
+theorem reflect_generator (x : ι → E) (A : ι → Prop) [DecidablePred A] (i : ι)
+    (hv : Boundary x A (generatorPoint x i)) :
+    reflect x A (generatorPoint x i) = if A i then x i else -(x i) := by
+  obtain ⟨h, hs, hz⟩ := hv
+  have heq : (∑ j, coeff (generatorPoint x i) j • x j) =
+      ∑ j, singleCoeff i j • x j := by
+    rw [← point_eq_sum, sum_singleCoeff]
+    rfl
+  have hcz : inner ℝ h (∑ j, coeff (generatorPoint x i) j • x j) = 0 := by
+    rw [← point_eq_sum]
+    exact hz
+  obtain ⟨hl, hr⟩ := parts_unique_on_support x A h hs
+    (coeff (generatorPoint x i)) (singleCoeff i)
+    (coeff_nonneg _) (singleCoeff_nonneg i) heq hcz
+  unfold reflect
+  rw [hl, hr, leftPart_singleCoeff, rightPart_singleCoeff]
+  by_cases hi : A i <;> simp [hi]
+
 end MO162288Boundary
 
 #print axioms MO162288Boundary.parts_unique_on_support
 #print axioms MO162288Boundary.reflect_distance_nondecreasing
 #print axioms MO162288Boundary.reflect_distance_eq_on_support
+#print axioms MO162288Boundary.reflect_generator

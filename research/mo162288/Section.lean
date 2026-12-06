@@ -29,7 +29,7 @@ theorem generated_convex (x : ι → E) : Convex ℝ (generated x) := by
 theorem normalized_inner (x : ι → E) (u : E)
     (hp : ∀ i, 0 < inner ℝ u (x i)) (i : ι) :
     inner ℝ u (normalized x u i) = 1 := by
-  simp [normalized, ne_of_gt (hp i)]
+  simp [normalized, inner_smul_right, ne_of_gt (hp i)]
 
 theorem normalized_mem (x : ι → E) (u : E)
     (hp : ∀ i, 0 < inner ℝ u (x i)) (i : ι) :
@@ -37,6 +37,7 @@ theorem normalized_mem (x : ι → E) (u : E)
   classical
   refine ⟨fun j => if j = i then (inner ℝ u (x i))⁻¹ else 0, ?_, ?_⟩
   · intro j
+    dsimp only
     split_ifs <;> positivity
   · simp [normalized]
 
@@ -53,6 +54,7 @@ theorem section_eq_convexHull (x : ι → E) (u : E)
       (fun i => c i * inner ℝ u (x i)) (normalized x u)
     · exact fun i => mul_nonneg (hc i) (le_of_lt (hp i))
     · rw [hv] at huv
+      change inner ℝ u (∑ i, c i • x i) = 1 at huv
       simpa only [inner_sum, inner_smul_right] using huv
     · intro i
       exact Set.mem_range_self i
@@ -75,8 +77,8 @@ theorem normalized_gram_nonneg (x : ι → E) (u : E)
     (hg : ∀ i j, 0 ≤ inner ℝ (x i) (x j)) (i j : ι) :
     0 ≤ inner ℝ (normalized x u i) (normalized x u j) := by
   simp only [normalized, inner_smul_left, inner_smul_right, RCLike.conj_to_real]
-  exact mul_nonneg (inv_nonneg.mpr (le_of_lt (hp i)))
-    (mul_nonneg (inv_nonneg.mpr (le_of_lt (hp j))) (hg i j))
+  exact mul_nonneg (inv_nonneg.mpr (le_of_lt (hp j)))
+    (mul_nonneg (inv_nonneg.mpr (le_of_lt (hp i))) (hg i j))
 
 theorem original_orthogonal_of_normalized (x : ι → E) (u : E)
     (hp : ∀ i, 0 < inner ℝ u (x i)) (i j : ι)
@@ -84,7 +86,7 @@ theorem original_orthogonal_of_normalized (x : ι → E) (u : E)
     inner ℝ (x i) (x j) = 0 := by
   simp only [normalized, inner_smul_left, inner_smul_right, RCLike.conj_to_real] at hz
   exact (mul_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left
-    (inv_ne_zero (ne_of_gt (hp i))))).resolve_left (inv_ne_zero (ne_of_gt (hp j)))
+    (inv_ne_zero (ne_of_gt (hp j))))).resolve_left (inv_ne_zero (ne_of_gt (hp i)))
 
 end MO162288Section
 
