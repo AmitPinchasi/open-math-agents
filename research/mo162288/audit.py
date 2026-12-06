@@ -1,22 +1,23 @@
-"""Audit the conditional research lemmas; this is not the upstream problem checker."""
+"""Audit research lemmas; this is not the upstream problem checker."""
 import hashlib
 import json
 from pathlib import Path
 import re
 import sys
 
-names = [
-    "pairwise_eq_of_weighted_sum_le",
-    "signFlip_distance_nondecreasing",
-    "cross_orthogonal_of_expansion_certificate",
-    "sum_inner_pos",
-]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-log = Path(sys.argv[1]).read_text()
-source = Path(__file__).with_name("SignFlipCore.lean").read_text()
+log = Path(sys.argv[1]).read_text(encoding="utf-8")
+sources = sorted(Path(__file__).parent.glob("*.lean"))
+names = []
+hashes = {}
+for path in sources:
+    source = path.read_text(encoding="utf-8")
+    hashes[path.name] = hashlib.sha256(source.encode()).hexdigest()
+    names.extend(re.findall(r"^#print axioms ([A-Za-z0-9_.]+)$", source, re.M))
+if not names:
+    raise RuntimeError("No named theorems to audit")
 records = []
-for name in names:
-    full = f"MO162288Research.{name}"
+for full in names:
     match = re.search(re.escape(full) + r"['\"]? depends on axioms:\s*\[([^]]*)\]", log)
     if not match:
         raise RuntimeError(f"Missing axiom report: {full}")
@@ -27,10 +28,10 @@ for name in names:
 if "declaration uses 'sorry'" in log or "error:" in log:
     raise RuntimeError("Lean emitted an admission or error")
 result = {
-    "status": "verified conditional research certificate",
+    "status": "verified research lemmas, not a full cone-problem solution",
     "full_problem_solved": False,
-    "missing_dependency": "Existence of positive expansion weights for an arbitrary polytope",
-    "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+    "missing_dependency": "Geometric bridge from the cone to the finite rigidity lemmas",
+    "sources_sha256": hashes,
     "theorems": records,
 }
 Path(sys.argv[2]).write_text(json.dumps(result, indent=2) + "\n")

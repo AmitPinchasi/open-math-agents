@@ -69,11 +69,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          cp submission/research/mo162288/SignFlipCore.lean "$OMA_FC/SignFlipCore.lean"
-          sha256sum submission/research/mo162288/SignFlipCore.lean > results/source.sha256
-          cd "$OMA_FC"
-          "$ELAN_HOME/bin/lake" env lean SignFlipCore.lean 2>&1 | tee "$GITHUB_WORKSPACE/results/lean.log"
-      - name: Audit all four named theorems
+          sha256sum submission/research/mo162288/*.lean > results/source.sha256
+          failed=0
+          for source in submission/research/mo162288/*.lean; do
+            file=$(basename "$source")
+            cp "$source" "$OMA_FC/$file"
+            echo "=== $file ===" | tee -a results/lean.log
+            (cd "$OMA_FC" && "$ELAN_HOME/bin/lake" env lean "$file") 2>&1 | tee -a results/lean.log || failed=1
+          done
+          exit "$failed"
+      - name: Audit every named research theorem
         run: python3 submission/research/mo162288/audit.py results/lean.log results/audit.json
       - uses: actions/upload-artifact@v4
         if: always()
