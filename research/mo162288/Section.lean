@@ -38,7 +38,9 @@ theorem normalized_mem (x : ι → E) (u : E)
   refine ⟨fun j => if j = i then (inner ℝ u (x i))⁻¹ else 0, ?_, ?_⟩
   · intro j
     dsimp only
-    split_ifs <;> positivity
+    split_ifs
+    · exact inv_nonneg.mpr (hp i).le
+    · norm_num
   · simp [normalized]
 
 /-- A strictly positive affine section is exactly the convex hull of the

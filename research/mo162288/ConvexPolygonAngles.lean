@@ -58,8 +58,12 @@ theorem mem_nonneg_span_of_det {u v w : Plane}
   change (det₂ w v / det₂ u v) • u + (det₂ u w / det₂ u v) • v = w
   apply PiLp.ext
   intro i
-  fin_cases i <;> simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-  all_goals
+  fin_cases i
+  · change (det₂ w v / det₂ u v) * u 0 + (det₂ u w / det₂ u v) * v 0 = w 0
+    field_simp [ne_of_gt huv]
+    simp only [det₂]
+    ring
+  · change (det₂ w v / det₂ u v) * u 1 + (det₂ u w / det₂ u v) * v 1 = w 1
     field_simp [ne_of_gt huv]
     simp only [det₂]
     ring

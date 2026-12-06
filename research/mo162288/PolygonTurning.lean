@@ -1,4 +1,4 @@
-import Fenchel
+import PolygonEdges
 import ConvexPolygonAngles
 
 /-!
@@ -15,16 +15,6 @@ open InnerProductGeometry
 namespace MO162288Research
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-/-- Directed edges from a starting point through a list of subsequent vertices. -/
-def edgePath (a : E) : List E → List E
-  | [] => []
-  | b :: l => (b - a) :: edgePath b l
-
-/-- Directed edges of a cyclic vertex list. -/
-def polygonEdges : List E → List E
-  | [] => []
-  | a :: l => edgePath a (l ++ [a])
 
 theorem anglePath_append_singleton (a b z : E) (l : List E) :
     anglePath a (l ++ [z]) b = anglePath a l z + angle z b := by

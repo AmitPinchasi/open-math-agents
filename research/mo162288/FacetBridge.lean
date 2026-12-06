@@ -194,6 +194,7 @@ theorem generated_generator (x : ι → E) (i : ι) : Generated x (x i) := by
   classical
   refine ⟨fun j => if j = i then 1 else 0, ?_, ?_⟩
   · intro j
+    dsimp only
     split_ifs <;> norm_num
   · simp
 
@@ -266,7 +267,8 @@ theorem exists_facet_set [FiniteDimensional ℝ E]
         finrank ℝ (Submodule.span ℝ {v | Generated x v}) := by
   obtain ⟨g, hg, hgp, hz, hdim⟩ := exists_facet_functional x f hf hp
   refine ⟨g, hg, hgp, face_subset_of_zero_generators x f g hf hz, ?_⟩
-  simpa only [face_span_eq x g hg, generated_span_eq] using hdim
+  rw [face_span_eq x g hg, generated_span_eq]
+  exact hdim
 
 /-- Inner-product normal form matching the exposed-facet definition in
 pending statement PR160628. -/
@@ -292,7 +294,11 @@ theorem exists_facet_normal [FiniteDimensional ℝ E]
   · intro v hv hvh
     rw [hk]
     exact (hsub ⟨hv, hvh⟩).2
-  · simpa only [faceSet, hk] using hdim
+  · have heq : {v | Generated x v ∧ inner ℝ k v = 0} = faceSet x g := by
+      ext v
+      simp only [Set.mem_setOf_eq, faceSet, hk]
+    rw [heq]
+    exact hdim
 
 end MO162288Facet
 
