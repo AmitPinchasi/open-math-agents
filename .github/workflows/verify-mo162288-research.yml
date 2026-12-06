@@ -1,0 +1,86 @@
+name: verify-mo162288-research
+run-name: Verify MO162288 algebraic research certificate
+on:
+  push:
+    branches: ['verify/mo162288']
+    paths:
+      - '.github/workflows/verify-mo162288-research.yml'
+      - 'research/mo162288/**'
+permissions:
+  contents: read
+concurrency:
+  group: verify-mo162288-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ELAN_HOME: /mnt/oma-verify/elan
+      OMA_FC: /mnt/oma-verify/fc
+      FC_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: submission
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/mo162288/
+          persist-credentials: false
+      - name: Fetch pinned formal-conjectures
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma-verify
+          sudo chown "$(id -u):$(id -g)" /mnt/oma-verify
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$FC_COMMIT"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+          test "$(git -C "$OMA_FC" rev-parse HEAD)" = "$FC_COMMIT"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma-verify/elan
+            /mnt/oma-verify/fc/.lake
+          key: isolated-lean-v1-${{ runner.os }}-${{ env.FC_COMMIT }}
+      - name: Install exact Lean and official Mathlib cache
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+          "$ELAN_HOME/bin/lean" --version
+          cat lean-toolchain
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma-verify/elan
+            /mnt/oma-verify/fc/.lake
+          key: isolated-lean-v1-${{ runner.os }}-${{ env.FC_COMMIT }}
+      - name: Compile research certificate and print axioms
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp submission/research/mo162288/SignFlipCore.lean "$OMA_FC/SignFlipCore.lean"
+          sha256sum submission/research/mo162288/SignFlipCore.lean > results/source.sha256
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" env lean SignFlipCore.lean 2>&1 | tee "$GITHUB_WORKSPACE/results/lean.log"
+      - name: Audit all four named theorems
+        run: python3 submission/research/mo162288/audit.py results/lean.log results/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mo162288-research-${{ github.sha }}
+          path: |
+            results/
+            submission/research/mo162288/
+          if-no-files-found: warn
+          retention-days: 30
