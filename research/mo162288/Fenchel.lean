@@ -37,7 +37,7 @@ theorem angle_le_anglePath (a b : E) (l : List E) :
   | cons c l ih =>
     calc
       angle a b ≤ angle a c + angle c b := angle_le_angle_add_angle a c b
-      _ ≤ angle a c + anglePath c l b := add_le_add_left (ih c) _
+      _ ≤ angle a c + anglePath c l b := add_le_add le_rfl (ih c)
 
 /-- Changing the initial endpoint costs at most its angular displacement. -/
 theorem anglePath_le_start (a a' b : E) (l : List E) :

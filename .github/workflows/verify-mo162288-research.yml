@@ -75,7 +75,7 @@ jobs:
             file=$(basename "$source")
             cp "$source" "$OMA_FC/$file"
             echo "=== $file ===" | tee -a results/lean.log
-            (cd "$OMA_FC" && "$ELAN_HOME/bin/lake" env lean "$file") 2>&1 | tee -a results/lean.log || failed=1
+            (cd "$OMA_FC" && mkdir -p .lake/build/lib/lean && "$ELAN_HOME/bin/lake" env lean -o ".lake/build/lib/lean/${file%.lean}.olean" "$file") 2>&1 | tee -a results/lean.log || failed=1
           done
           exit "$failed"
       - name: Audit every named research theorem
