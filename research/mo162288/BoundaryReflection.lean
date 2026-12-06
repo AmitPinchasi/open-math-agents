@@ -106,9 +106,10 @@ theorem inner_combinations_nonneg (x : ι → E)
   simp only [sum_inner, inner_sum, real_inner_smul_left, inner_smul_right]
   apply Finset.sum_nonneg
   intro i _
+  apply mul_nonneg (hd i)
   apply Finset.sum_nonneg
   intro j _
-  exact mul_nonneg (hc i) (mul_nonneg (hd j) (hg i j))
+  exact mul_nonneg (hc j) (hg j i)
 
 theorem left_right_nonneg (x : ι → E) (A : ι → Prop) [DecidablePred A]
     (hg : ∀ i j, 0 ≤ inner ℝ (x i) (x j)) (c d : ι → ℝ)

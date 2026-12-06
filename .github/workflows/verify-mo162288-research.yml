@@ -70,14 +70,7 @@ jobs:
           set -euo pipefail
           mkdir -p results
           sha256sum submission/research/mo162288/*.lean > results/source.sha256
-          failed=0
-          for source in submission/research/mo162288/*.lean; do
-            file=$(basename "$source")
-            cp "$source" "$OMA_FC/$file"
-            echo "=== $file ===" | tee -a results/lean.log
-            (cd "$OMA_FC" && mkdir -p .lake/build/lib/lean && "$ELAN_HOME/bin/lake" env lean -o ".lake/build/lib/lean/${file%.lean}.olean" "$file") 2>&1 | tee -a results/lean.log || failed=1
-          done
-          exit "$failed"
+          python3 submission/research/mo162288/build.py results/lean.log
       - name: Audit every named research theorem
         run: python3 submission/research/mo162288/audit.py results/lean.log results/audit.json
       - uses: actions/upload-artifact@v4
