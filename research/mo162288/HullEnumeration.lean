@@ -107,7 +107,7 @@ theorem three_le_of_hull_interior {n : ℕ} (P : Polygon E n)
   have hvspan : vectorSpan ℝ (Set.range P.vertices) = ⊤ :=
     AffineSubspace.vectorSpan_eq_top_of_affineSpan_eq_top ℝ E E hspan
   have hle := finrank_vectorSpan_range_add_one_le ℝ P.vertices
-  rw [hvspan, Module.finrank_top, finrank_euclideanSpace,
+  rw [hvspan, finrank_top, finrank_euclideanSpace,
     Fintype.card_fin, Fintype.card_fin] at hle
   exact hle
 

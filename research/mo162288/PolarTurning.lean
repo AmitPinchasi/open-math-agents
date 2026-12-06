@@ -49,10 +49,10 @@ theorem upperHalf_iff_polarArg_lt_pi (z : ℂ) :
   by_cases hi0 : z.im = 0
   · by_cases hre : 0 ≤ z.re
     · have harg : z.arg = 0 := Complex.arg_eq_zero_iff.mpr ⟨hre, hi0⟩
-      simp [polarArg, harg, him, hi0, hre, Real.pi_pos]
+      simp [polarArg, harg, hi0, hre, Real.pi_pos]
     · have harg : z.arg = Real.pi :=
         Complex.arg_eq_pi_iff.mpr ⟨lt_of_not_ge hre, hi0⟩
-      simp [polarArg, harg, him, hi0, hre, Real.pi_pos.le]
+      simp [polarArg, harg, hi0, hre, Real.pi_pos.le]
   · have himneg : z.im < 0 := lt_of_le_of_ne (le_of_not_gt him) hi0
     have harg : z.arg < 0 := Complex.arg_neg_iff.mpr himneg
     have hlarge : Real.pi < polarArg z := by
@@ -99,11 +99,13 @@ theorem sin_polarAngle_sub {u v : E} (hu : u ≠ 0) (hv : v ≠ 0) :
     Complex.cos_arg (planeToComplex_ne_zero hu),
     Complex.cos_arg (planeToComplex_ne_zero hv), planeToComplex_re, planeToComplex_im,
     LinearIsometryEquiv.norm_map, PlanarArea.det2]
-  field_simp [norm_ne_zero_iff.mpr hu, norm_ne_zero_iff.mpr hv] <;> ring
+  field_simp [norm_ne_zero_iff.mpr hu, norm_ne_zero_iff.mpr hv]
 
 theorem cos_angle_eq_polarAngle_sub {u v : E} (hu : u ≠ 0) (hv : v ≠ 0) :
     Real.cos (angle u v) = Real.cos (polarAngle v - polarAngle u) := by
-  rw [← planeToComplex.toLinearIsometry.angle_map u v, cos_angle, Complex.inner]
+  have hangle : angle (planeToComplex u) (planeToComplex v) = angle u v :=
+    planeToComplex.toLinearIsometry.angle_map u v
+  rw [← hangle, cos_angle, Complex.inner]
   simp only [polarAngle, Real.cos_sub, sin_polarArg, cos_polarArg, Complex.sin_arg,
     Complex.cos_arg (planeToComplex_ne_zero hu),
     Complex.cos_arg (planeToComplex_ne_zero hv), Complex.mul_re, Complex.conj_re,

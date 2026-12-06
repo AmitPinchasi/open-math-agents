@@ -281,9 +281,48 @@ theorem reflect_generator (x : ι → E) (A : ι → Prop) [DecidablePred A] (i 
   rw [hl, hr, leftPart_singleCoeff, rightPart_singleCoeff]
   by_cases hi : A i <;> simp [hi]
 
+theorem leftPart_mul (x : ι → E) (A : ι → Prop) [DecidablePred A]
+    (c : ι → ℝ) (t : ℝ) :
+    leftPart x A (fun i => t * c i) = t • leftPart x A c := by
+  unfold leftPart
+  rw [Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : A i <;> simp [hi, smul_smul]
+
+theorem rightPart_mul (x : ι → E) (A : ι → Prop) [DecidablePred A]
+    (c : ι → ℝ) (t : ℝ) :
+    rightPart x A (fun i => t * c i) = t • rightPart x A c := by
+  unfold rightPart
+  rw [Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : A i <;> simp [hi, smul_smul]
+
+/-- The chosen reflection has the prescribed sign on every nonnegative
+multiple of a supported generator, including normalized section vertices. -/
+theorem reflect_generator_multiple (x : ι → E) (A : ι → Prop) [DecidablePred A]
+    (i : ι) (t : ℝ) (ht : 0 ≤ t) (v : Point x)
+    (hv : Boundary x A v) (he : v.val = t • x i) :
+    reflect x A v = if A i then t • x i else -(t • x i) := by
+  obtain ⟨h, hs, hz⟩ := hv
+  have heq : (∑ j, coeff v j • x j) = ∑ j, (t * singleCoeff i j) • x j := by
+    rw [← point_eq_sum v, he]
+    simp only [← smul_smul, ← Finset.smul_sum, sum_singleCoeff]
+  have hcz : inner ℝ h (∑ j, coeff v j • x j) = 0 := by
+    rw [← point_eq_sum v]
+    exact hz
+  obtain ⟨hl, hr⟩ := parts_unique_on_support x A h hs
+    (coeff v) (fun j => t * singleCoeff i j)
+    (coeff_nonneg v) (fun j => mul_nonneg ht (singleCoeff_nonneg i j)) heq hcz
+  unfold reflect
+  rw [hl, hr, leftPart_mul, rightPart_mul, leftPart_singleCoeff, rightPart_singleCoeff]
+  by_cases hi : A i <;> simp [hi]
+
 end MO162288Boundary
 
 #print axioms MO162288Boundary.parts_unique_on_support
 #print axioms MO162288Boundary.reflect_distance_nondecreasing
 #print axioms MO162288Boundary.reflect_distance_eq_on_support
 #print axioms MO162288Boundary.reflect_generator
+#print axioms MO162288Boundary.reflect_generator_multiple

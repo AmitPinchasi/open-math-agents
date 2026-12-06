@@ -31,6 +31,7 @@ theorem generated_interior_nonempty (x : ι → E)
     (hspan : Submodule.span ℝ (Set.range x) = ⊤) :
     (interior {v | Generated x v}).Nonempty := by
   have hA : affineSpan ℝ (insert 0 (Set.range x)) = ⊤ := by
+    apply SetLike.coe_injective
     rw [affineSpan_insert_zero, hspan]
     rfl
   have hI : (interior (convexHull ℝ (insert 0 (Set.range x)))).Nonempty :=

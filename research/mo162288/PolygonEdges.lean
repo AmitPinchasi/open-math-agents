@@ -23,6 +23,7 @@ def polygonEdges : List E → List E
   | [] => []
   | a :: l => edgePath a (l ++ [a])
 
+omit [InnerProductSpace ℝ E] in
 theorem edgePath_sum (a b : E) (l : List E) :
     (edgePath a (l ++ [b])).sum = b - a := by
   induction l generalizing a with
@@ -31,6 +32,7 @@ theorem edgePath_sum (a b : E) (l : List E) :
     simp only [List.cons_append, edgePath, List.sum_cons, ih]
     abel
 
+omit [InnerProductSpace ℝ E] in
 /-- The directed edges of a cyclic vertex list sum to zero. -/
 theorem polygonEdges_sum (l : List E) : (polygonEdges l).sum = 0 := by
   cases l with
@@ -48,12 +50,12 @@ theorem anglePath_merge_le (a b x y : E) (l : List E) (hy : y ≠ 0) :
   linarith
 
 /-- The same merge inequality after any unchanged initial sequence. -/
-theorem anglePath_merge_prefix_le (a b x y : E) (prefix l : List E) (hy : y ≠ 0) :
-    anglePath a (prefix ++ ((x + y) :: l)) b ≤
-      anglePath a (prefix ++ (x :: y :: l)) b := by
-  induction prefix generalizing a with
+theorem anglePath_merge_prefix_le (a b x y : E) (pre l : List E) (hy : y ≠ 0) :
+    anglePath a (pre ++ ((x + y) :: l)) b ≤
+      anglePath a (pre ++ (x :: y :: l)) b := by
+  induction pre generalizing a with
   | nil => exact anglePath_merge_le a b x y l hy
-  | cons c prefix ih =>
+  | cons c pre ih =>
     simp only [List.cons_append, anglePath_cons]
     exact add_le_add le_rfl (ih c)
 

@@ -152,7 +152,8 @@ theorem generated_cut_of_kernel (x : ι → E) (f : E →ₗ[ℝ] ℝ)
       simpa [heq, r, map_sum, map_smul, smul_eq_mul] using hfv
     have hs' : (∑ i, c i * r i) = T - U := by
       simp_rw [scalar_split]
-      exact Finset.sum_sub_distrib
+      exact Finset.sum_sub_distrib (f := fun i => p i * r i)
+        (g := fun i => n i * (-r i))
     linarith
   have hvsplit : v = (∑ i, z i • x i) + ((∑ i, p i • x i) + ∑ i, n i • x i) := by
     rw [heq]
