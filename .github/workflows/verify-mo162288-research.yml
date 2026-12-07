@@ -1,5 +1,5 @@
 name: verify-mo162288-research
-run-name: Verify MO162288 algebraic research certificate
+run-name: Verify complete MO162288 proof
 on:
   push:
     branches: ['verify/mo162288']
@@ -55,7 +55,15 @@ jobs:
             sh /tmp/elan-init.sh -y --default-toolchain none
           fi
           cd "$OMA_FC"
-          "$ELAN_HOME/bin/lake" exe cache get
+          for attempt in 1 2 3; do
+            if "$ELAN_HOME/bin/lake" exe cache get; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 5
+          done
           "$ELAN_HOME/bin/lean" --version
           cat lean-toolchain
       - uses: actions/cache/save@v4
@@ -76,7 +84,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mo162288-research-${{ github.sha }}
+          name: mo162288-research-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             results/
             submission/research/mo162288/
