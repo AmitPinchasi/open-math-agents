@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "scope": "Independent audit of exact pending-statement proof verification evidence",
+  "artifact_directory": "C:\\Users\\amitp\\Documents\\Codex\\2026-11-07\\pleas\\work\\lefttosolve\\mo162288-research\\run14",
+  "platform_acceptance_verified": false,
+  "statement_pr_merged_verified": false,
+  "official_proof_sha256": "b699e78daf80d0501a140de83cd5d97e320124884cf349665a38dec1a58af4ac",
+  "assembly_manifest_sha256": "8c7aeac219349e8b9ea2575aff4832ba208fc88774124e232762b164fe9481c0",
+  "log_sha256": "9091a9c9aa8c52afeae05b355db87630360889392faedf10d8d504d8bbb63a1f",
+  "checks": [
+    {
+      "check": "No Lean compilation errors or admissions in solution log",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Exactly three final solution axiom reports",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "check": "Only the three permitted axioms in every final solution",
+      "pass": true,
+      "detail": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      ]
+    },
+    {
+      "check": "Final theorem checked in OfficialProofAxioms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Final theorem checked in AssembledResearch",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Final theorem checked in ExactTarget",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Downloaded assembly manifest equals the local final manifest",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Official compiled source matches canonical source and manifest",
+      "pass": true,
+      "detail": "b699e78daf80d0501a140de83cd5d97e320124884cf349665a38dec1a58af4ac"
+    },
+    {
+      "check": "Independent self-contained source matches manifest",
+      "pass": true,
+      "detail": "98388f65197645713a26945728334c9f788ca13ef6bfc5388605f5ab492321f9"
+    },
+    {
+      "check": "Every component source matches the manifest after documented CRLF-to-LF upload normalization",
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "newline_normalizations": []
+      }
+    },
+    {
+      "check": "Target overlay matches the pinned pending statement exactly",
+      "pass": true,
+      "detail": {
+        "sha256": "523f764975dfaab4927dda3ed7470357189a2136f4ccc872e05b19565c3658cd",
+        "pending_statement_commit": "80dc6f3421ffb375bae57b4c4eca2214d4d0e45a"
+      }
+    },
+    {
+      "check": "Self-contained definitions equal source statement definitions",
+      "pass": true,
+      "detail": {
+        "ConeGen": true,
+        "AreExtremeRays": true,
+        "IsFacet": true
+      }
+    },
+    {
+      "check": "Self-contained solution type equals pending theorem type",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Official theorem uses exactly the target type guard",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "No forbidden proof or trusted execution constructs",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "Admitted target theorem is not used as a proof term",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Full upstream shared and proof-specific syntax checks pass",
+      "pass": true,
+      "detail": {
+        "check": "packaging and upstream proof syntax only; no Lean or prerequisite validation",
+        "status": "pass",
+        "errors": [],
+        "source_sha256": "b699e78daf80d0501a140de83cd5d97e320124884cf349665a38dec1a58af4ac",
+        "upstream_lint_sha256": "6542d2143a17d0ccbbb283154a015af79a2f4e5b174cd802e2cf9d891731eb97"
+      }
+    },
+    {
+      "check": "Remote audit confirms exact target but does not claim platform acceptance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "All named theorem reports in the remote audit use permitted axioms",
+      "pass": true,
+      "detail": {
+        "named_theorems": 75
+      }
+    }
+  ]
+}

@@ -1,0 +1,928 @@
+{
+  "status": "Lean kernel verified the complete exact pending-statement theorem",
+  "problem_id": "mo-162288",
+  "theorem": "OMA.solution",
+  "github": {
+    "repository": "AmitPinchasi/open-math-agents",
+    "branch": "verify/mo162288",
+    "commit_sha": "5212535954b47dd5baa59ea452930adb5af66040",
+    "run_id": 47723653901,
+    "run_attempt": 1,
+    "job_id": 146316836431,
+    "conclusion": "success",
+    "run_url": "https://github.com/AmitPinchasi/open-math-agents/actions/runs/47723653901",
+    "job_url": "https://github.com/AmitPinchasi/open-math-agents/actions/runs/47723653901/job/146316836431",
+    "artifact": {
+      "id": 16019000878,
+      "name": "mo162288-research-5212535954b47dd5baa59ea452930adb5af66040-1",
+      "size_in_bytes": 209050,
+      "url": "https://api.github.com/repos/AmitPinchasi/open-math-agents/actions/artifacts/16019000878",
+      "archive_download_url": "https://api.github.com/repos/AmitPinchasi/open-math-agents/actions/artifacts/16019000878/zip",
+      "expired": false,
+      "created_at": "2026-12-07T00:42:57Z",
+      "expires_at": "2027-01-06T00:42:56Z",
+      "updated_at": "2026-12-07T00:42:57Z",
+      "digest": "sha256:a328a82e41fb536658e3bdb4674107dabf364f7ebc5666720d368a0656402ba6",
+      "workflow_run": {
+        "id": 47723653901,
+        "repository_id": 1476431150,
+        "head_repository_id": 1476431150,
+        "head_branch": "verify/mo162288",
+        "head_sha": "5212535954b47dd5baa59ea452930adb5af66040"
+      }
+    }
+  },
+  "environment": {
+    "lean": "leanprover/lean4:v4.33.1",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "runner": "ubuntu-latest"
+  },
+  "final_axiom_reports": [
+    {
+      "module": "ExactTarget.lean",
+      "theorem": "OMA.solution",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "AssembledResearch.lean",
+      "theorem": "OMA.solution",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "OfficialProofAxioms.lean",
+      "theorem": "OMA.solution",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "packages": {
+    "mo-162288.lean": {
+      "compiled_file": "OfficialProof.lean",
+      "bytes": 231058,
+      "sha256": "b699e78daf80d0501a140de83cd5d97e320124884cf349665a38dec1a58af4ac",
+      "immutable_url": "https://github.com/AmitPinchasi/open-math-agents/blob/5212535954b47dd5baa59ea452930adb5af66040/research/mo162288/OfficialProof.lean"
+    },
+    "AssembledResearch.lean": {
+      "compiled_file": "AssembledResearch.lean",
+      "bytes": 232352,
+      "sha256": "98388f65197645713a26945728334c9f788ca13ef6bfc5388605f5ab492321f9",
+      "immutable_url": "https://github.com/AmitPinchasi/open-math-agents/blob/5212535954b47dd5baa59ea452930adb5af66040/research/mo162288/AssembledResearch.lean"
+    }
+  },
+  "component_source_hashes": {
+    "BoundaryReflection": {
+      "original_raw_sha256": "f6e4bb4de9d1e51cb1ff4e0f52f2c0a418d09a6ef3c878eda01c7a00cea13e8d",
+      "compiled_raw_sha256": "f6e4bb4de9d1e51cb1ff4e0f52f2c0a418d09a6ef3c878eda01c7a00cea13e8d",
+      "line_endings_normalized": false
+    },
+    "ConeIntersection": {
+      "original_raw_sha256": "98ecd82e5ba2f91a8656f03ff4077d44e42072357fc45f52c2a3711fd894e9ab",
+      "compiled_raw_sha256": "98ecd82e5ba2f91a8656f03ff4077d44e42072357fc45f52c2a3711fd894e9ab",
+      "line_endings_normalized": false
+    },
+    "Section": {
+      "original_raw_sha256": "5a74958f27235c0d4a0e07f665f7452d11223ef451c1046afc04e9685e909b4a",
+      "compiled_raw_sha256": "5a74958f27235c0d4a0e07f665f7452d11223ef451c1046afc04e9685e909b4a",
+      "line_endings_normalized": false
+    },
+    "AffineIntersection": {
+      "original_raw_sha256": "b613a54b6188e8d670afd8ad784c03a36ecc3928011060d4e66c8a1288f1aca0",
+      "compiled_raw_sha256": "b613a54b6188e8d670afd8ad784c03a36ecc3928011060d4e66c8a1288f1aca0",
+      "line_endings_normalized": false
+    },
+    "ExtremeGenerators": {
+      "original_raw_sha256": "fe51fea1b9d424a3a7c43628f497b46069b07dbecf593be8945402a07e1557b7",
+      "compiled_raw_sha256": "fe51fea1b9d424a3a7c43628f497b46069b07dbecf593be8945402a07e1557b7",
+      "line_endings_normalized": false
+    },
+    "FacetBridge": {
+      "original_raw_sha256": "546aa1285784b7874e6546fb9ba5a545d2185ee3ed24c9966d6be561dd86af11",
+      "compiled_raw_sha256": "546aa1285784b7874e6546fb9ba5a545d2185ee3ed24c9966d6be561dd86af11",
+      "line_endings_normalized": false
+    },
+    "BoundarySupport": {
+      "original_raw_sha256": "71bc837dc35a52ccf092952cd3f9b2cbacc4910a8d5156f3d6c519bf113d7fea",
+      "compiled_raw_sha256": "71bc837dc35a52ccf092952cd3f9b2cbacc4910a8d5156f3d6c519bf113d7fea",
+      "line_endings_normalized": false
+    },
+    "InteriorSection": {
+      "original_raw_sha256": "71a102363c6791d66d566aaf72ef32a7521ccd6d7d2b6500858511ac8c48c336",
+      "compiled_raw_sha256": "71a102363c6791d66d566aaf72ef32a7521ccd6d7d2b6500858511ac8c48c336",
+      "line_endings_normalized": false
+    },
+    "PlanarCoordinates": {
+      "original_raw_sha256": "a9f6d0cef8bef1bab76253cfb0aada2a42968f42bf678c08dd58ab6e1a47e731",
+      "compiled_raw_sha256": "a9f6d0cef8bef1bab76253cfb0aada2a42968f42bf678c08dd58ab6e1a47e731",
+      "line_endings_normalized": false
+    },
+    "PlaneChoice": {
+      "original_raw_sha256": "0452a439ff3e0c27c10178c8e6d5a89b66b2a0ac9462b1529ff0d334ef6eb499",
+      "compiled_raw_sha256": "0452a439ff3e0c27c10178c8e6d5a89b66b2a0ac9462b1529ff0d334ef6eb499",
+      "line_endings_normalized": false
+    },
+    "HullSupport": {
+      "original_raw_sha256": "01c3cc85e54237778467e5f8edff94f034828f14d88752c3f6cc05ff4b82c4b0",
+      "compiled_raw_sha256": "01c3cc85e54237778467e5f8edff94f034828f14d88752c3f6cc05ff4b82c4b0",
+      "line_endings_normalized": false
+    },
+    "EdgeOrder": {
+      "original_raw_sha256": "c5be29dfffdfbecafd2a1bccf9ca71494ee3b4215c6f42c55632d2a39199c752",
+      "compiled_raw_sha256": "c5be29dfffdfbecafd2a1bccf9ca71494ee3b4215c6f42c55632d2a39199c752",
+      "line_endings_normalized": false
+    },
+    "HullEnumeration": {
+      "original_raw_sha256": "a704bab5bbd6c6547a3a6d87a3c4b1a53be039f5ade41f147667a4b2a1ccd658",
+      "compiled_raw_sha256": "a704bab5bbd6c6547a3a6d87a3c4b1a53be039f5ade41f147667a4b2a1ccd658",
+      "line_endings_normalized": false
+    },
+    "FiniteSection": {
+      "original_raw_sha256": "9e22e3b97eb08a79f6445914843e8609cc1b197aa06cf613fa705bff75cbccf2",
+      "compiled_raw_sha256": "9e22e3b97eb08a79f6445914843e8609cc1b197aa06cf613fa705bff75cbccf2",
+      "line_endings_normalized": false
+    },
+    "SectionFacets": {
+      "original_raw_sha256": "133783abadf7a2c0b3ffc6030c6b9ed470b17962e750084b77c4286ef7c0a91c",
+      "compiled_raw_sha256": "133783abadf7a2c0b3ffc6030c6b9ed470b17962e750084b77c4286ef7c0a91c",
+      "line_endings_normalized": false
+    },
+    "FacetCondition": {
+      "original_raw_sha256": "dcac58be30f67c8e04fd690176486c162852dd40095df8090c767c06fd029fad",
+      "compiled_raw_sha256": "dcac58be30f67c8e04fd690176486c162852dd40095df8090c767c06fd029fad",
+      "line_endings_normalized": false
+    },
+    "SectionReflection": {
+      "original_raw_sha256": "fcac2f6d104da4f6199326d96122999918195c45eba63ac8cd049c4f6f64eb26",
+      "compiled_raw_sha256": "fcac2f6d104da4f6199326d96122999918195c45eba63ac8cd049c4f6f64eb26",
+      "line_endings_normalized": false
+    },
+    "Fenchel": {
+      "original_raw_sha256": "95b8ec95e079e26725c9ce444a56d23e3994329ec970b4bec8593045357da0c1",
+      "compiled_raw_sha256": "95b8ec95e079e26725c9ce444a56d23e3994329ec970b4bec8593045357da0c1",
+      "line_endings_normalized": false
+    },
+    "PolygonRigidityCore": {
+      "original_raw_sha256": "c8db540402b0647f1bdd85c94fbef2fb9a61e560863b8e8a671b0d08434f2c9f",
+      "compiled_raw_sha256": "c8db540402b0647f1bdd85c94fbef2fb9a61e560863b8e8a671b0d08434f2c9f",
+      "line_endings_normalized": false
+    },
+    "CyclicMetric": {
+      "original_raw_sha256": "7f2c58c519311fde281e155f82b2081525c51921c7e994c4e9792fbe0e9f4054",
+      "compiled_raw_sha256": "7f2c58c519311fde281e155f82b2081525c51921c7e994c4e9792fbe0e9f4054",
+      "line_endings_normalized": false
+    },
+    "PolygonEdges": {
+      "original_raw_sha256": "32e9240551ed9f7cda2e68d4e645fd893d530e6a4aa2edf03e10b525c09a1bd2",
+      "compiled_raw_sha256": "32e9240551ed9f7cda2e68d4e645fd893d530e6a4aa2edf03e10b525c09a1bd2",
+      "line_endings_normalized": false
+    },
+    "PolygonMetric": {
+      "original_raw_sha256": "0d90eb56d98d7f123258f9ee25c46bd23fa3652c4f6c8a0d2cc65aca00e0dfc8",
+      "compiled_raw_sha256": "0d90eb56d98d7f123258f9ee25c46bd23fa3652c4f6c8a0d2cc65aca00e0dfc8",
+      "line_endings_normalized": false
+    },
+    "PolygonRigidity": {
+      "original_raw_sha256": "64633f8df22923faf2d9d38fc4dac00e02d9ceebca4bd1d727b884bd0e42a4c3",
+      "compiled_raw_sha256": "64633f8df22923faf2d9d38fc4dac00e02d9ceebca4bd1d727b884bd0e42a4c3",
+      "line_endings_normalized": false
+    },
+    "PolygonOfFn": {
+      "original_raw_sha256": "43efd0355dadbf02f1360edb7f196b0bd6e11bbdbb2cccb4c0a420321425e3d4",
+      "compiled_raw_sha256": "43efd0355dadbf02f1360edb7f196b0bd6e11bbdbb2cccb4c0a420321425e3d4",
+      "line_endings_normalized": false
+    },
+    "PolarTurning": {
+      "original_raw_sha256": "90d32c7614b713d76c3de0f231728e2749f101accd43939254ad5e48e0036867",
+      "compiled_raw_sha256": "90d32c7614b713d76c3de0f231728e2749f101accd43939254ad5e48e0036867",
+      "line_endings_normalized": false
+    },
+    "IndexedRigidity": {
+      "original_raw_sha256": "be12736228132a6f1326fff48824e464d9e4e5e4a737e92f6b9c4efa199ae477",
+      "compiled_raw_sha256": "be12736228132a6f1326fff48824e464d9e4e5e4a737e92f6b9c4efa199ae477",
+      "line_endings_normalized": false
+    },
+    "SpanReduction": {
+      "original_raw_sha256": "2d2b2590d8a0715efaf4d1f481d3e8f68b02d8e0bb4e68fb7911c616c542361b",
+      "compiled_raw_sha256": "2d2b2590d8a0715efaf4d1f481d3e8f68b02d8e0bb4e68fb7911c616c542361b",
+      "line_endings_normalized": false
+    },
+    "SignFlipCore": {
+      "original_raw_sha256": "264883a7a7496371a2e010915b22032c6c56f12e9aae4a2a9b46401a0cc40583",
+      "compiled_raw_sha256": "264883a7a7496371a2e010915b22032c6c56f12e9aae4a2a9b46401a0cc40583",
+      "line_endings_normalized": false
+    },
+    "ConeTheorem": {
+      "original_raw_sha256": "e1e8c42c4d2dd7d2a29a8588de51a35db4f31d1ec6beb39c9eac2156d299f5fc",
+      "compiled_raw_sha256": "e1e8c42c4d2dd7d2a29a8588de51a35db4f31d1ec6beb39c9eac2156d299f5fc",
+      "line_endings_normalized": false
+    },
+    "ExactTarget": {
+      "original_raw_sha256": "c80ba0fb245329467a9a8fa764044ff90900ec0c0474c7ef9a7652be91dad55b",
+      "compiled_raw_sha256": "c80ba0fb245329467a9a8fa764044ff90900ec0c0474c7ef9a7652be91dad55b",
+      "line_endings_normalized": false
+    }
+  },
+  "target_overlay": {
+    "purpose": "Temporary pending-statement overlay for official proof import validation",
+    "pending_statement_commit": "80dc6f3421ffb375bae57b4c4eca2214d4d0e45a",
+    "target_source_sha256": "523f764975dfaab4927dda3ed7470357189a2136f4ccc872e05b19565c3658cd",
+    "target_contains_admitted_statement": true,
+    "solution_must_not_depend_on_sorryAx": true,
+    "independent_self_contained_solution_also_checked": true,
+    "upstream_acceptance_claimed": false
+  },
+  "exact_statement_normalized_type_sha256": "0d6ee25f5797367647e1ef17bb792d2bd3d76a7dbde56d0a3584bf9898617832",
+  "verification_log_sha256": "9091a9c9aa8c52afeae05b355db87630360889392faedf10d8d504d8bbb63a1f",
+  "remote_audit_sha256": "4d0e79d1d5325e19b9aeb5dff7b4daa5f3e9fc435fbf3d142f216dda624af865",
+  "all_named_theorem_reports": [
+    {
+      "theorem": "MO162288AffineIntersection.exists_finite_affine_intersection",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "OMA.solution",
+      "reports_verified": 3,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Boundary.parts_unique_on_support",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Boundary.reflect_distance_nondecreasing",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Boundary.reflect_distance_eq_on_support",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Boundary.reflect_generator",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Boundary.reflect_generator_multiple",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Support.generated_interior_nonempty",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Support.boundary_support",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Support.boundary_facet",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Intersection.generated_cut_iff",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Intersection.exists_generators_subspace",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288.cross_orthogonal_full_span",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288.cross_orthogonal",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.StrictConvexOrder.subsequence",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.mem_nonneg_span_of_det",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.interior_angle_split",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.anglePath_le_of_compatible",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.path_chords_eq_of_turning_le",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.cyclic_chords_eq",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "isCyclicCCWEdgeSort_refl_of_injective_strictRadial_support",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Extreme.normalized_injective",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Extreme.normalized_mem_extremePoints",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Extreme.normalized_mem_extremePoints_inter",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Facet.finite_perturbation",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Facet.exists_facet_functional",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Facet.exists_facet_normal",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Condition.orthogonalSupport_of_facet",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.polygonal_fenchel",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288FiniteSection.extreme_preimage",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288FiniteSection.exists_finite_section",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Hull.exists_strictMono_reindex",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Hull.exists_supporting_order",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Hull.finite_hull_ordered_boundary",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "radialArg_injective_of_extreme",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "extremeOneTurn_chordSupport",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Indexed.indexed_planar_rigidity",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Interior.positive_on_generated",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Interior.exists_normalized_interior_outside",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Coordinates.exists_plane_coordinates",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Coordinates.finite_hull_preimage",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Plane.exists_section_plane",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Hull.totalTurning_le_of_polar_sorted",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Hull.ClosedWalk.exists_totalTurning_le_of_cyclicSort",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.polygonEdges_sum",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.totalTurning_delete_second_le",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.totalTurning_delete_third_le",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.metricPath_compatible",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.closed_isChain_ne",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.second_chord_eq",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.third_chord_eq",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.polygonEdges_ofFn",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.polygonEdges_ofFn_rotate",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.isChain_ofFn_cyclic",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.polygon_rigidity",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.turning_angle_le_of_chord_expansion",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.chord_eq_of_turning_angle_eq",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.two_edge_chords_eq_of_total_turning_le",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Hull.exists_rotated_polygon_turning_le",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.totalTurning_delete_second",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.totalTurning_strictConvexList",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Section.section_eq_convexHull",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Section.normalized_gram_nonneg",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Section.original_orthogonal_of_normalized",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288SectionFacets.edge_midpoint_not_interior",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288SectionFacets.section_edge_facet",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288SectionReflection.section_reflection_metric",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.pairwise_eq_of_weighted_sum_le",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.signFlip_distance_nondecreasing",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.cross_orthogonal_of_expansion_certificate",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Research.sum_inner_pos",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Span.lifted_spans",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Span.irredundant_lifted",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Span.generated_finrank_lifted",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "theorem": "MO162288Span.facetOrthogonal_lifted",
+      "reports_verified": 1,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "platform_acceptance_verified": false,
+  "platform_open_problem_credit_verified": false,
+  "platform_status": "Pending statement PR160628 is not yet merged; the fork verification run is not platform acceptance."
+}

@@ -1,8 +1,23 @@
 # Orthogonal decomposition of an acute polyhedral cone
 
-Prepared for [@AmitPinchasi](https://github.com/AmitPinchasi) using Codex (GPT-6), 7 December 2026. The external theorem used is due to Martin Winter, cited below.
+Prepared for [@AmitPinchasi](https://github.com/AmitPinchasi) using Codex (GPT-6), 7 December 2026. Martin Winter's theorem gives the short mathematical argument below. A separate elementary argument has now been fully verified in Lean.
 
-This gives an affirmative mathematical answer to the rank-at-least-three version of [Joe Neeman's MathOverflow question 162288](https://mathoverflow.net/questions/162288), by applying a theorem of Martin Winter. It is not yet a Lean proof. No priority claim is made for Winter's theorem or for the general polytope rigidity result.
+This gives an affirmative answer to the intrinsic-rank-at-least-three version of [Joe Neeman's MathOverflow question 162288](https://mathoverflow.net/questions/162288). The exact theorem proposed in statement PR160628 now has a complete kernel-verified proof. LeftToSolve acceptance and credit remain pending because that prerequisite statement has not merged. No priority claim is made for Winter's theorem, polygonal Fenchel, or general polytope rigidity.
+
+## Verified Lean proof
+
+- [Official single-file proof with the exact `type_of%` target](https://github.com/AmitPinchasi/open-math-agents/blob/5212535954b47dd5baa59ea452930adb5af66040/research/mo162288/OfficialProof.lean).
+- [Independent self-contained proof, without importing the admitted target](https://github.com/AmitPinchasi/open-math-agents/blob/5212535954b47dd5baa59ea452930adb5af66040/research/mo162288/AssembledResearch.lean).
+- [Successful verification run](https://github.com/AmitPinchasi/open-math-agents/actions/runs/47723653901), commit `5212535954b47dd5baa59ea452930adb5af66040`.
+- [Verification receipt](verification.json) and [independent file, type, and axiom audit](independent-audit.json).
+
+Lean 4.33.1 checked the modular proof, the independent single-file proof, and the official packaged proof. All three reports for `OMA.solution` are exactly `[propext, Classical.choice, Quot.sound]`; none includes `sorryAx`. The formal-conjectures checkout is pinned to `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. The official proof's SHA-256 is `b699e78daf80d0501a140de83cd5d97e320124884cf349665a38dec1a58af4ac`.
+
+For the official import check, the exact pending statement from [Andyi955's PR160628](https://github.com/lefttosolve2/open-math-agents/pull/160628), commit `80dc6f3421ffb375bae57b4c4eca2214d4d0e45a`, was staged as a temporary target module. Its admitted conclusion is used only to specify the type, never as a proof premise. The separate self-contained check declares only its three definitions and proves the same theorem without importing that admitted declaration.
+
+The formal proof follows an elementary planar-section argument and does not assume or formalize Winter's theorem. It chooses a finite planar section through two selected normalized rays, reflects the two color components on the cone boundary, and proves that the resulting polygon preserves every side while expanding every chord. Polygonal Fenchel and a vertex-deletion induction force all chord lengths to be preserved, which makes the selected cross-color inner product zero.
+
+The finite convex-hull support and ordering code includes adapted Apache-2.0 material from [Math Lab's polygon formalization](https://github.com/SilverAsh7/p5-kernel-deficit-lean/tree/e62a622ed1ff1a70f4a10a860b4088ee35ee6b68). The proof preserves the original notices and includes the full license. The remaining cone, finite-section, reflection, Fenchel, and rigidity construction was prepared here for AmitPinchasi with Codex.
 
 ## Statement
 
@@ -84,9 +99,10 @@ is nonnegative. Inequality (1) makes their sum nonpositive. Each summand therefo
 
 The original question does not explicitly exclude rank two. In rank two, facets are individual rays, so the facet condition is vacuous for a partition separating two distinct rays; a nonorthogonal acute wedge is an immediate exception. The [pending statement PR 160628](https://github.com/lefttosolve2/open-math-agents/pull/160628) explicitly excludes this degeneracy. The proof above addresses its intended nontrivial rank-at-least-three question.
 
-The argument has been independently checked by three collaborating agents. It has not been checked by a Lean kernel. A complete formalization must establish the required polytope expansion theorem from permitted foundations; assuming that theorem as an axiom would not constitute a verified solution.
+The independent elementary proof described above has passed the Lean kernel and axiom audit. The first short argument using Winter is retained here with its original attribution. A best-effort source and literature audit found no earlier exact cone argument; this is not a claim of exhaustive priority verification.
+
+The pending statement is not on upstream main. LeftToSolve's filing-order and prerequisite checks currently prevent a dependent proof submission, so neither platform acceptance nor open-problem credit is claimed. Once the prerequisite is approved and merged, the packaged proof must be checked against the actual merged statement before submission.
 
 ## Reference
 
 Martin Winter, *Rigidity, Tensegrity, and Reconstruction of Polytopes Under Metric Constraints*, International Mathematics Research Notices **2024** (9), 7721–7747. [Published article, DOI 10.1093/imrn/rnad298](https://doi.org/10.1093/imrn/rnad298); [arXiv:2302.14194v2](https://arxiv.org/abs/2302.14194v2), Theorem 3.2 and Remark 3.7(i).
-
