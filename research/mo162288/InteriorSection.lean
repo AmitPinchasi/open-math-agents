@@ -67,7 +67,8 @@ theorem exists_normalized_interior_outside (x : ι → E) (u : E)
       inner ℝ u v = 1 ∧ v ∉ S := by
   obtain ⟨v, hv, hvS⟩ := exists_interior_outside x hspan S hS
   have hvne : v ≠ 0 := by intro hz; exact hvS (hz ▸ S.zero_mem)
-  have hpos := positive_on_generated x u hp (interior_subset hv) hvne
+  have hvgen : v ∈ {w | Generated x w} := interior_subset hv
+  have hpos := positive_on_generated x u hp hvgen hvne
   let a : ℝ := (inner ℝ u v)⁻¹
   have ha : 0 < a := inv_pos.mpr hpos
   refine ⟨a • v, smul_interior_generated x hv ha, ?_, ?_⟩

@@ -22,12 +22,14 @@ theorem anglePath_append_singleton (a b z : E) (l : List E) :
   | nil => simp [anglePath]
   | cons c l ih => simp [anglePath, ih, add_assoc]
 
+omit [InnerProductSpace ℝ E] in
 theorem edgePath_append_two (a b c : E) (l : List E) :
     edgePath a (l ++ [b, c]) = edgePath a (l ++ [b]) ++ [c - b] := by
   induction l generalizing a with
   | nil => rfl
   | cons d l ih => simp [edgePath, ih]
 
+omit [InnerProductSpace ℝ E] in
 /-- The first and last edges of a path through a nonempty list. -/
 theorem edgePath_first_last (a b d : E) (l : List E) :
     ∃ (middle : List E) (z : E), z ∈ d :: l ∧
@@ -35,7 +37,7 @@ theorem edgePath_first_last (a b d : E) (l : List E) :
   rcases l.eq_nil_or_concat' with rfl | ⟨r, z, rfl⟩
   · exact ⟨[], d, by simp, rfl⟩
   · refine ⟨edgePath d (r ++ [z]), z, by simp, ?_⟩
-    simp only [List.cons_append, edgePath, List.append_assoc]
+    simp only [List.cons_append, edgePath, List.append_assoc, List.nil_append]
     rw [edgePath_append_two]
 
 /-- Exact cancellation of the turn removed by merging two adjacent edges. -/
@@ -96,7 +98,7 @@ theorem totalTurning_delete_second {a b c d : Plane} {l : List Plane}
   have hbc : ∀ z ∈ d :: l, 0 < signedArea b c z :=
     (List.pairwise_cons.mp h.2.1).1
   have habc := hab c (by simp)
-  have hleft := left_turn_delete habc (hab z (by simp only [List.mem_cons]; exact Or.inr hz))
+  have hleft := left_turn_delete habc (hab z (List.mem_cons_of_mem c hz))
     (hac z hz)
   have hright := right_turn_delete habc (hac d (by simp)) (hbc d (by simp))
   have hy : c - b ≠ 0 := by

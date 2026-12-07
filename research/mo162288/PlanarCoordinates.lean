@@ -18,6 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem exists_plane_coordinates (A : AffineSubspace ℝ E)
     (o : E) (ho : o ∈ A) (hdim : Module.finrank ℝ A.direction = 2) :
     ∃ φ : Plane →ᵃⁱ[ℝ] E, Set.range φ = A ∧ φ 0 = o := by
+  letI : Nonempty A := ⟨⟨o, ho⟩⟩
   let b : OrthonormalBasis (Fin 2) ℝ A.direction :=
     (stdOrthonormalBasis ℝ A.direction).reindex (finCongr hdim)
   let e : Plane ≃ᵃⁱ[ℝ] A := b.repr.symm.toAffineIsometryEquiv.trans
@@ -51,6 +52,7 @@ theorem finite_hull_preimage {ι : Type*} [Fintype ι]
     · rintro ⟨i, rfl⟩
       exact ⟨p i, ⟨i, rfl⟩, hp i⟩
   have hh := φ.toAffineMap.image_convexHull (Set.range p)
+  change φ '' convexHull ℝ (Set.range p) = convexHull ℝ (φ '' Set.range p) at hh
   rw [hr] at hh
   rw [← hh]
   exact Set.preimage_image_eq _ φ.injective

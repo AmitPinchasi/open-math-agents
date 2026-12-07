@@ -61,8 +61,7 @@ theorem metricPath_compatible (f : E → F) (a : E) (l : List E)
         have ht : (f b - f a) + (f c - f b) = f c - f a := by abel
         simpa only [hs, ht] using hac
       · intro u hu v hv
-        exact hexp u (by simp only [List.mem_cons]; exact Or.inr hu)
-          v (by simp only [List.mem_cons]; exact Or.inr hv)
+        exact hexp u (List.mem_cons_of_mem a hu) v (List.mem_cons_of_mem a hv)
 
 theorem edgePath_ne_zero (a : E) (l : List E)
     (h : (a :: l).IsChain (fun u v => u ≠ v)) :

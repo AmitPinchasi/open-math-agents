@@ -28,7 +28,7 @@ theorem edge_midpoint_not_interior {n : ℕ} (Q : Polygon Plane n)
       (Q (finRotate n i) - midpoint ℝ (Q i) (Q (finRotate n i))) = 0 := by
     simp only [midpoint_eq_smul_add, MO162288Hull.PlanarArea.det2,
       PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul]
-    ring
+    norm_num [invOf_eq_inv] <;> ring
   rw [hz] at h
   exact (lt_irrefl 0) h
 
@@ -80,6 +80,7 @@ theorem section_edge_facet (x : ι → E)
     φ.toAffineMap.map_midpoint _ _
   rw [hmid, midpoint_eq_smul_add, map_smul, map_add] at hgm
   norm_num [smul_eq_mul] at hgm
+  rw [← finRotate_apply i] at hgm
   exact ⟨g, hg, hgp, by linarith, by linarith, hdim⟩
 
 end MO162288SectionFacets

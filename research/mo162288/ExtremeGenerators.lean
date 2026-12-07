@@ -9,6 +9,7 @@ pending statement PR160628.
 -/
 
 open scoped BigOperators
+open Set
 
 namespace MO162288Extreme
 

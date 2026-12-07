@@ -2,7 +2,8 @@
 Copyright (c) 2026 Math Lab. All rights reserved.
 Released under Apache 2.0 license; see POLYGON_REFERENCE_LICENSE.
 Authors: Math Lab formalization track
-Extracted from MathLab/Geometry/PolygonRearrangement.lean at
+Extracted from MathLab/Geometry/PolygonRearrangement.lean and
+MathLab/Geometry/ExtremeBlockHeadCyclicOrderProofScratch.lean at
 https://github.com/SilverAsh7/p5-kernel-deficit-lean
 commit e62a622ed1ff1a70f4a10a860b4088ee35ee6b68.
 Only namespace and import changes for MO162288 integration by Codex.
