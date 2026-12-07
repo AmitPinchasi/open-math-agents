@@ -1913,7 +1913,7 @@ theorem exists_section_plane (x : ι → E) (u : E)
   have hvA : v ∈ A := subset_affineSpan ℝ _ ⟨2, by simp⟩
   have hAdim : Module.finrank ℝ A.direction = 2 := by
     change Module.finrank ℝ (affineSpan ℝ (Set.range ![p, q, v])).direction = 2
-    rw [AffineSubspace.direction_affineSpan]
+    rw [direction_affineSpan]
     exact hAI.finrank_vectorSpan (n := 2) (by simp)
   let f : E →ₗ[ℝ] ℝ := innerₗ E u
   let H : AffineSubspace ℝ E := AffineSubspace.mk' p (LinearMap.ker f)

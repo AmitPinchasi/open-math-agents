@@ -41,7 +41,7 @@
     "BoundarySupport": "71bc837dc35a52ccf092952cd3f9b2cbacc4910a8d5156f3d6c519bf113d7fea",
     "InteriorSection": "71a102363c6791d66d566aaf72ef32a7521ccd6d7d2b6500858511ac8c48c336",
     "PlanarCoordinates": "a9f6d0cef8bef1bab76253cfb0aada2a42968f42bf678c08dd58ab6e1a47e731",
-    "PlaneChoice": "54c866a73cb9e12740dadff6b009b50b22d88bce420fb7c8b71bfa86cf2500a7",
+    "PlaneChoice": "0452a439ff3e0c27c10178c8e6d5a89b66b2a0ac9462b1529ff0d334ef6eb499",
     "HullSupport": "01c3cc85e54237778467e5f8edff94f034828f14d88752c3f6cc05ff4b82c4b0",
     "EdgeOrder": "c5be29dfffdfbecafd2a1bccf9ca71494ee3b4215c6f42c55632d2a39199c752",
     "HullEnumeration": "a704bab5bbd6c6547a3a6d87a3c4b1a53be039f5ade41f147667a4b2a1ccd658",
@@ -64,11 +64,11 @@
     "ExactTarget": "c80ba0fb245329467a9a8fa764044ff90900ec0c0474c7ef9a7652be91dad55b"
   },
   "AssembledResearch.lean": {
-    "bytes": 232367,
-    "sha256": "3179534bb5ea28633ce2603f5eac291e9dd0cb187e35985a51d90301205a3efa"
+    "bytes": 232352,
+    "sha256": "98388f65197645713a26945728334c9f788ca13ef6bfc5388605f5ab492321f9"
   },
   "mo-162288.lean": {
-    "bytes": 231073,
-    "sha256": "f4c20f2de05d3b4e3de87316055774b4c7b9ff06d3409bff35cd923fb886ade0"
+    "bytes": 231058,
+    "sha256": "b699e78daf80d0501a140de83cd5d97e320124884cf349665a38dec1a58af4ac"
   }
 }
