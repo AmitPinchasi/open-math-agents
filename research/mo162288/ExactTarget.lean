@@ -57,8 +57,9 @@ theorem OMA.solution :
         rw [heq]
         exact functional_nonneg_on_generated x f hf hv
       · ext v
-        simp only [F, faceSet, Set.mem_setOf_eq, heq, Set.mem_sep_iff]
-        rfl
+        change (Generated x v ∧ f v = 0) ↔
+          (Generated x v ∧ inner ℝ h v = 0)
+        rw [heq]
     have hjB : j ∈ B := by
       have hjU : j ∈ A ∪ B := hcover.symm ▸ Set.mem_univ j
       exact hjU.resolve_left hj

@@ -21,7 +21,7 @@ theorem finRotate_castSucc {n : ℕ} (i : Fin n) :
 theorem edgePath_ofFn {n : ℕ} (p : Fin (n + 1) → E) (b : E) :
     edgePath (p 0) (List.ofFn (fun i : Fin n => p i.succ) ++ [b]) =
       List.ofFn (fun i : Fin n => p i.succ - p i.castSucc) ++ [b - p (Fin.last n)] := by
-  induction n generalizing p with
+  induction n with
   | zero => simp [edgePath]
   | succ n ih =>
     simp only [List.ofFn_succ, List.cons_append, edgePath]
@@ -64,7 +64,7 @@ theorem isChain_ofFn_append {n : ℕ} (p : Fin (n + 1) → α) (b : α)
     (hnext : ∀ i : Fin n, R (p i.castSucc) (p i.succ))
     (hlast : R (p (Fin.last n)) b) :
     (List.ofFn p ++ [b]).IsChain R := by
-  induction n generalizing p with
+  induction n with
   | zero => simpa using hlast
   | succ n ih =>
     rw [List.ofFn_succ, List.cons_append, List.ofFn_succ, List.cons_append,

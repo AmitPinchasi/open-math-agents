@@ -57,6 +57,7 @@ theorem generated_lift_iff (p : ι → E) (v : E) :
     · rintro v ⟨i, rfl⟩
       exact generated_self (fun j => liftPoint (p j)) i
     · intro v hv w hw a b ha hb hab
+      change Generated (fun i => liftPoint (p i)) (liftPoint (a • v + b • w))
       rw [liftPoint_convex_combination v w a b hab]
       exact generated_add _ (generated_smul _ hv ha) (generated_smul _ hw hb)
 
@@ -80,7 +81,8 @@ noncomputable def sectionNormal : Lifted E := liftPoint (0 : E)
 
 @[simp] theorem inner_sectionNormal (v : Lifted E) :
     inner ℝ (sectionNormal : Lifted E) v = first v := by
-  simp [sectionNormal, liftPoint, WithLp.prod_inner_apply, first, WithLp.fstₗ]
+  change inner ℝ (1 : ℝ) (WithLp.fst v) + inner ℝ (0 : E) (WithLp.snd v) = WithLp.fst v
+  simp
 
 /-- Removing zero generators does not alter a cone with a nonnegative
 height function whose zero set in that cone consists only of the origin. -/
@@ -90,7 +92,8 @@ theorem generated_positive_restriction (y : ι → E) (u : E)
     Generated (fun i : {j // 0 < inner ℝ u (y j)} => y i.val) v ↔ Generated y v := by
   classical
   constructor
-  · exact generated_trans _ _ (fun i => generated_self y i.val)
+  · exact generated_trans _ _
+      (fun i : {j // 0 < inner ℝ u (y j)} => generated_self y i.val)
   · intro hv
     apply generated_trans y _ _ hv
     intro i
@@ -131,11 +134,15 @@ theorem exists_finite_affine_intersection [FiniteDimensional ℝ E]
     let u : Lifted E := sectionNormal
     have hn : ∀ i, 0 ≤ inner ℝ u (y i) := by
       intro i
-      simpa [u] using generated_lift_first_nonneg p (hymem i).1
+      change 0 ≤ inner ℝ (sectionNormal : Lifted E) (y i)
+      rw [inner_sectionNormal]
+      exact generated_lift_first_nonneg p (hymem i).1
     have hz : ∀ i, inner ℝ u (y i) = 0 → y i = 0 := by
       intro i hi
       apply generated_lift_first_zero p (hymem i).1
-      simpa [u] using hi
+      change inner ℝ (sectionNormal : Lifted E) (y i) = 0 at hi
+      rw [inner_sectionNormal] at hi
+      exact hi
     let J := {i : Fin n // 0 < inner ℝ u (y i)}
     let z : J → Lifted E := fun i => y i.val
     have hp : ∀ i, 0 < inner ℝ u (z i) := fun i => i.property

@@ -58,7 +58,7 @@ theorem polygon_rigidity (f : E → F) (l : List E)
           cases l with
           | nil =>
             intro u hu v hv
-            simp only [List.mem_cons, List.mem_singleton] at hu hv
+            simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hu hv
             rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
             · exact VertexEq.refl f a
             · exact hside.1
@@ -68,7 +68,7 @@ theorem polygon_rigidity (f : E → F) (l : List E)
             cases l with
             | nil =>
               intro u hu v hv
-              simp only [List.mem_cons, List.mem_singleton] at hu hv
+              simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hu hv
               rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
               · exact VertexEq.refl f a
               · exact hside.1
@@ -82,9 +82,9 @@ theorem polygon_rigidity (f : E → F) (l : List E)
             | cons d l =>
               have hac := second_chord_eq f a b c (d :: l) hnd hside hexp hupper
               have hbd := third_chord_eq f a b c d l hnd hside hexp hupper
-              have hs₁ : (a :: c :: d :: l) <+ (a :: b :: c :: d :: l) :=
+              have hs₁ : List.Sublist (a :: c :: d :: l) (a :: b :: c :: d :: l) :=
                 (List.sublist_cons_self b (c :: d :: l)).cons_cons a
-              have hs₂ : (a :: b :: d :: l) <+ (a :: b :: c :: d :: l) :=
+              have hs₂ : List.Sublist (a :: b :: d :: l) (a :: b :: c :: d :: l) :=
                 ((List.sublist_cons_self c (d :: l)).cons_cons b).cons_cons a
               have hcb : c ≠ b := by
                 intro heq
@@ -95,13 +95,13 @@ theorem polygon_rigidity (f : E → F) (l : List E)
                   (List.nodup_cons.mp hnd).2).2).1 (by simp [heq])
               have hrec₁ := ih (a :: c :: d :: l).length
                 (by simp only [List.length_cons] at hlen ⊢; omega)
-                (a :: c :: d :: l) rfl (hnd.sublist hs₁)
+                (a :: c :: d :: l) rfl (List.Nodup.sublist hs₁ hnd)
                 (show CycleSides f (a :: c :: d :: l) from ⟨hac, hside.2.2⟩)
                 (fun u hu v hv => hexp u (hs₁.subset hu) v (hs₁.subset hv))
                 ((totalTurning_delete_second_le a b c (d :: l) hcb).trans hupper)
               have hrec₂ := ih (a :: b :: d :: l).length
                 (by simp only [List.length_cons] at hlen ⊢; omega)
-                (a :: b :: d :: l) rfl (hnd.sublist hs₂)
+                (a :: b :: d :: l) rfl (List.Nodup.sublist hs₂ hnd)
                 (show CycleSides f (a :: b :: d :: l) from
                   ⟨hside.1, hbd, hside.2.2.2⟩)
                 (fun u hu v hv => hexp u (hs₂.subset hu) v (hs₂.subset hv))

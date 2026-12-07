@@ -28,7 +28,7 @@ theorem exists_section_plane (x : ι → E) (u : E)
   classical
   let S : Submodule ℝ E := Submodule.span ℝ (Set.range ![p, q])
   have hSrank : Module.finrank ℝ S ≤ 2 := by
-    simpa [S] using (Submodule.finrank_range_le_card (R := ℝ) ![p, q])
+    simpa [S] using (finrank_range_le_card (R := ℝ) ![p, q])
   have hS : S ≠ ⊤ := by
     intro heq
     rw [heq, finrank_top] at hSrank
@@ -60,7 +60,7 @@ theorem exists_section_plane (x : ι → E) (u : E)
   have hAH : A ≤ H := by
     apply affineSpan_le.mpr
     rintro z ⟨i, rfl⟩
-    rw [hH]
+    apply (hH _).mpr
     fin_cases i <;> simp [hup, huq, huv]
   obtain ⟨φ, hrange, hzero⟩ := exists_plane_coordinates A v hvA hAdim
   refine ⟨A, φ, hrange, hpA, hqA, ?_, ?_⟩
