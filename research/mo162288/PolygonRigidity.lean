@@ -42,9 +42,9 @@ theorem mem_delete_third_of_ne {α : Type*} {a b c v : α} {l : List α}
   · exact List.mem_cons.mpr (Or.inl ha)
   · exact List.mem_cons_of_mem a (mem_delete_second_of_ne htail hne)
 
+set_option maxHeartbeats 800000 in
 /-- Full finite metric rigidity. The source and target Euclidean spaces may
 have different dimensions. All hypotheses are explicit geometric properties. -/
-set_option maxHeartbeats 800000 in
 theorem polygon_rigidity (f : E → F) (l : List E)
     (hnd : l.Nodup) (hside : CycleSides f l)
     (hexp : ∀ u ∈ l, ∀ v ∈ l, ‖v - u‖ ≤ ‖f v - f u‖)
