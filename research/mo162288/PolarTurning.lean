@@ -111,7 +111,8 @@ theorem cos_angle_eq_polarAngle_sub {u v : E} (hu : u ≠ 0) (hv : v ≠ 0) :
     Complex.cos_arg (planeToComplex_ne_zero hv), Complex.mul_re, Complex.conj_re,
     Complex.conj_im]
   field_simp [norm_ne_zero_iff.mpr (planeToComplex_ne_zero hu),
-    norm_ne_zero_iff.mpr (planeToComplex_ne_zero hv)] <;> ring
+    norm_ne_zero_iff.mpr (planeToComplex_ne_zero hv)]
+  ring
 
 /-- The determinant-based polar comparison orders the real angular lifts. -/
 theorem polarAngle_le_of_polarLE {u v : E} (hu : u ≠ 0) (hv : v ≠ 0)

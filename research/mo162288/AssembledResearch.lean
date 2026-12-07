@@ -1894,7 +1894,9 @@ theorem exists_section_plane (x : ι → E) (u : E)
   classical
   let S : Submodule ℝ E := Submodule.span ℝ (Set.range ![p, q])
   have hSrank : Module.finrank ℝ S ≤ 2 := by
-    simpa [S] using (finrank_range_le_card (R := ℝ) ![p, q])
+    have h := finrank_range_le_card (R := ℝ) ![p, q]
+    change Module.finrank ℝ S ≤ Fintype.card (Fin 2) at h
+    simpa only [Fintype.card_fin] using h
   have hS : S ≠ ⊤ := by
     intro heq
     rw [heq, finrank_top] at hSrank
@@ -3854,6 +3856,7 @@ theorem extreme_preimage (φ : Plane →ᵃⁱ[ℝ] E) (K : Set E) (v : Plane)
   intro y hy z hz hseg
   apply φ.injective
   apply hv.2 hy hz
+  change φ.toAffineMap v ∈ openSegment ℝ (φ.toAffineMap y) (φ.toAffineMap z)
   rw [← image_openSegment ℝ φ.toAffineMap y z]
   exact ⟨v, hseg, rfl⟩
 
@@ -3881,6 +3884,7 @@ theorem exists_finite_section (x : ι → E) (u : E)
     exists_section_plane x u hp hspan hdim (p i) (p j) hpij
       (normalized_inner x u hp i) (normalized_inner x u hp j)
   have hφA (v : Plane) : φ v ∈ A := by
+    change φ v ∈ (A : Set E)
     rw [← hrange]
     exact Set.mem_range_self v
   have hφheight (v : Plane) : inner ℝ u (φ v) = 1 := hheight _ (hφA v)
@@ -4690,8 +4694,23 @@ def CycleSides (f : E → F) : List E → Prop
   | [] => True
   | a :: l => PathRel (VertexEq f) a l a
 
+theorem mem_delete_second_of_ne {α : Type*} {a b v : α} {l : List α}
+    (h : v ∈ a :: b :: l) (hne : v ≠ b) : v ∈ a :: l := by
+  rcases List.mem_cons.mp h with ha | htail
+  · exact List.mem_cons.mpr (Or.inl ha)
+  · rcases List.mem_cons.mp htail with hb | hrest
+    · exact False.elim (hne hb)
+    · exact List.mem_cons_of_mem a hrest
+
+theorem mem_delete_third_of_ne {α : Type*} {a b c v : α} {l : List α}
+    (h : v ∈ a :: b :: c :: l) (hne : v ≠ c) : v ∈ a :: b :: l := by
+  rcases List.mem_cons.mp h with ha | htail
+  · exact List.mem_cons.mpr (Or.inl ha)
+  · exact List.mem_cons_of_mem a (mem_delete_second_of_ne htail hne)
+
 /-- Full finite metric rigidity. The source and target Euclidean spaces may
 have different dimensions. All hypotheses are explicit geometric properties. -/
+set_option maxHeartbeats 800000 in
 theorem polygon_rigidity (f : E → F) (l : List E)
     (hnd : l.Nodup) (hside : CycleSides f l)
     (hexp : ∀ u ∈ l, ∀ v ∈ l, ‖v - u‖ ≤ ‖f v - f u‖)
@@ -4715,32 +4734,32 @@ theorem polygon_rigidity (f : E → F) (l : List E)
           have hv' : v = a := by simpa using hv
           subst u
           subst v
-          exact VertexEq.refl f a
+          exact VertexEq.refl f _
         | cons b l =>
           cases l with
           | nil =>
             intro u hu v hv
             simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hu hv
             rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
-            · exact VertexEq.refl f a
+            · exact VertexEq.refl f _
             · exact hside.1
             · exact VertexEq.symm hside.1
-            · exact VertexEq.refl f b
+            · exact VertexEq.refl f _
           | cons c l =>
             cases l with
             | nil =>
               intro u hu v hv
               simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hu hv
               rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
-              · exact VertexEq.refl f a
+              · exact VertexEq.refl f _
               · exact hside.1
               · exact VertexEq.symm hside.2.2
               · exact VertexEq.symm hside.1
-              · exact VertexEq.refl f b
+              · exact VertexEq.refl f _
               · exact hside.2.1
               · exact hside.2.2
               · exact VertexEq.symm hside.2.1
-              · exact VertexEq.refl f c
+              · exact VertexEq.refl f _
             | cons d l =>
               have hac := second_chord_eq f a b c (d :: l) hnd hside hexp hupper
               have hbd := third_chord_eq f a b c d l hnd hside hexp hupper
@@ -4774,22 +4793,15 @@ theorem polygon_rigidity (f : E → F) (l : List E)
                 by_cases hvc : v = c
                 · subst v
                   exact hside.2.1
-                · apply hrec₂ b (by simp) v
-                  simp only [List.mem_cons] at hv ⊢
-                  tauto
+                · exact hrec₂ b (by simp) v (mem_delete_third_of_ne hv hvc)
               · by_cases hvb : v = b
                 · subst v
                   by_cases huc : u = c
                   · subst u
                     exact VertexEq.symm hside.2.1
-                  · apply hrec₂ u ?_ b (by simp)
-                    simp only [List.mem_cons] at hu ⊢
-                    tauto
-                · apply hrec₁ u ?_ v ?_
-                  · simp only [List.mem_cons] at hu ⊢
-                    tauto
-                  · simp only [List.mem_cons] at hv ⊢
-                    tauto
+                  · exact hrec₂ u (mem_delete_third_of_ne hu huc) b (by simp)
+                · exact hrec₁ u (mem_delete_second_of_ne hu hub)
+                    v (mem_delete_second_of_ne hv hvb)
   exact main l.length l rfl hnd hside hexp hupper
 
 end MO162288Research
@@ -5005,7 +5017,8 @@ theorem cos_angle_eq_polarAngle_sub {u v : E} (hu : u ≠ 0) (hv : v ≠ 0) :
     Complex.cos_arg (planeToComplex_ne_zero hv), Complex.mul_re, Complex.conj_re,
     Complex.conj_im]
   field_simp [norm_ne_zero_iff.mpr (planeToComplex_ne_zero hu),
-    norm_ne_zero_iff.mpr (planeToComplex_ne_zero hv)] <;> ring
+    norm_ne_zero_iff.mpr (planeToComplex_ne_zero hv)]
+  ring
 
 /-- The determinant-based polar comparison orders the real angular lifts. -/
 theorem polarAngle_le_of_polarLE {u v : E} (hu : u ≠ 0) (hv : v ≠ 0)
@@ -5157,7 +5170,8 @@ theorem indexed_planar_rigidity {n : ℕ} (Q : Polygon MO162288Hull.E n)
     intro i
     intro heq
     rw [finRotate_apply] at heq
-    have ho : (1 : Fin n) = 0 := add_left_cancel (by simpa using heq)
+    have hi1 : i + 1 = i + 0 := by simpa using heq
+    have ho : (1 : Fin n) = 0 := add_left_cancel hi1
     have hv := congrArg Fin.val ho
     simp only [Fin.val_one', Fin.val_zero, Nat.mod_eq_of_lt (by omega : 1 < n)] at hv
     omega

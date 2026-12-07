@@ -27,6 +27,7 @@ theorem extreme_preimage (φ : Plane →ᵃⁱ[ℝ] E) (K : Set E) (v : Plane)
   intro y hy z hz hseg
   apply φ.injective
   apply hv.2 hy hz
+  change φ.toAffineMap v ∈ openSegment ℝ (φ.toAffineMap y) (φ.toAffineMap z)
   rw [← image_openSegment ℝ φ.toAffineMap y z]
   exact ⟨v, hseg, rfl⟩
 
@@ -54,6 +55,7 @@ theorem exists_finite_section (x : ι → E) (u : E)
     exists_section_plane x u hp hspan hdim (p i) (p j) hpij
       (normalized_inner x u hp i) (normalized_inner x u hp j)
   have hφA (v : Plane) : φ v ∈ A := by
+    change φ v ∈ (A : Set E)
     rw [← hrange]
     exact Set.mem_range_self v
   have hφheight (v : Plane) : inner ℝ u (φ v) = 1 := hheight _ (hφA v)

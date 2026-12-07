@@ -28,7 +28,9 @@ theorem exists_section_plane (x : ι → E) (u : E)
   classical
   let S : Submodule ℝ E := Submodule.span ℝ (Set.range ![p, q])
   have hSrank : Module.finrank ℝ S ≤ 2 := by
-    simpa [S] using (finrank_range_le_card (R := ℝ) ![p, q])
+    have h := finrank_range_le_card (R := ℝ) ![p, q]
+    change Module.finrank ℝ S ≤ Fintype.card (Fin 2) at h
+    simpa only [Fintype.card_fin] using h
   have hS : S ≠ ⊤ := by
     intro heq
     rw [heq, finrank_top] at hSrank

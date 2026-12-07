@@ -43,7 +43,8 @@ theorem indexed_planar_rigidity {n : ℕ} (Q : Polygon MO162288Hull.E n)
     intro i
     intro heq
     rw [finRotate_apply] at heq
-    have ho : (1 : Fin n) = 0 := add_left_cancel (by simpa using heq)
+    have hi1 : i + 1 = i + 0 := by simpa using heq
+    have ho : (1 : Fin n) = 0 := add_left_cancel hi1
     have hv := congrArg Fin.val ho
     simp only [Fin.val_one', Fin.val_zero, Nat.mod_eq_of_lt (by omega : 1 < n)] at hv
     omega
